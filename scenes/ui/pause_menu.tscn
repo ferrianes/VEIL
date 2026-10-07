@@ -1,0 +1,77 @@
+[gd_scene load_steps=3 format=3 uid="uid://c6pause001"]
+
+[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="1_pm"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_menu.tscn" id="2_sm"]
+
+[node name="PauseMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 90
+script = ExtResource("1_pm")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="CenterContainer" type="CenterContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Control/CenterContainer"]
+custom_minimum_size = Vector2(220, 220)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Control/CenterContainer/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Control/CenterContainer/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="BtnResume" type="Button" parent="Control/CenterContainer/Panel/VBox"]
+layout_mode = 2
+text = "RESUME"
+
+[node name="BtnRestart" type="Button" parent="Control/CenterContainer/Panel/VBox"]
+layout_mode = 2
+text = "RESTART"
+
+[node name="BtnSettings" type="Button" parent="Control/CenterContainer/Panel/VBox"]
+layout_mode = 2
+text = "SETTINGS"
+
+[node name="BtnMenu" type="Button" parent="Control/CenterContainer/Panel/VBox"]
+layout_mode = 2
+text = "MAIN MENU"
+
+[node name="SettingsSubPanel" parent="Control" instance=ExtResource("2_sm")]
+visible = false
+layout_mode = 1

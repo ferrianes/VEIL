@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://c6portal001"]
+
+[ext_resource type="Script" path="res://scripts/objects/portal_goal.gd" id="1_pt"]
+[ext_resource type="Texture2D" path="res://assets/environments/props.png" id="2_pr"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pt"]
+radius = 12.0
+height = 36.0
+
+[node name="PortalGoal" type="Area2D"]
+collision_layer = 32
+collision_mask = 1
+script = ExtResource("1_pt")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -24)
+texture = ExtResource("2_pr")
+region_enabled = true
+region_rect = Rect2(0, 64, 32, 48)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -24)
+shape = SubResource("CapsuleShape2D_pt")

@@ -1,0 +1,92 @@
+[gd_scene load_steps=8 format=3 uid="uid://c6touch001"]
+
+[ext_resource type="Script" path="res://scripts/ui/touch_controls.gd" id="1_tc"]
+[ext_resource type="Texture2D" path="res://assets/ui/touch_left.png" id="2_tl"]
+[ext_resource type="Texture2D" path="res://assets/ui/touch_right.png" id="3_tr"]
+[ext_resource type="Texture2D" path="res://assets/ui/touch_jump.png" id="4_tj"]
+[ext_resource type="Texture2D" path="res://assets/ui/touch_attack.png" id="5_ta"]
+[ext_resource type="Texture2D" path="res://assets/ui/touch_veil.png" id="6_tv"]
+[ext_resource type="Texture2D" path="res://assets/ui/touch_pause.png" id="7_tp"]
+
+[node name="TouchControls" type="CanvasLayer"]
+layer = 50
+script = ExtResource("1_tc")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BottomLeft" type="Control" parent="Control"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -90.0
+offset_right = 160.0
+offset_bottom = -20.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="BtnLeft" type="TouchScreenButton" parent="Control/BottomLeft"]
+position = Vector2(0, 0)
+texture_normal = ExtResource("2_tl")
+action = "move_left"
+passby_press = true
+
+[node name="BtnRight" type="TouchScreenButton" parent="Control/BottomLeft"]
+position = Vector2(74, 0)
+texture_normal = ExtResource("3_tr")
+action = "move_right"
+passby_press = true
+
+[node name="BottomRight" type="Control" parent="Control"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -120.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="BtnAttack" type="TouchScreenButton" parent="Control/BottomRight"]
+position = Vector2(0, 25)
+texture_normal = ExtResource("5_ta")
+action = "attack"
+
+[node name="BtnVeil" type="TouchScreenButton" parent="Control/BottomRight"]
+position = Vector2(68, -25)
+texture_normal = ExtResource("6_tv")
+action = "veil_switch"
+
+[node name="BtnJump" type="TouchScreenButton" parent="Control/BottomRight"]
+position = Vector2(136, 25)
+texture_normal = ExtResource("4_tj")
+action = "jump"
+
+[node name="TopRight" type="Control" parent="Control"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -60.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = 60.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="BtnPause" type="TouchScreenButton" parent="Control/TopRight"]
+texture_normal = ExtResource("7_tp")
+action = "pause"

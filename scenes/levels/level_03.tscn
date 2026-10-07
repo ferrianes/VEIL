@@ -1,0 +1,245 @@
+[gd_scene load_steps=18 format=3 uid="uid://c6lvl003"]
+
+[ext_resource type="Script" path="res://scripts/levels/level_base.gd" id="1_base"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://scripts/camera_controller.gd" id="3_cam"]
+[ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="4_tc"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="5_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="6_pm"]
+[ext_resource type="Texture2D" path="res://assets/environments/real_bg_far.png" id="7_rf"]
+[ext_resource type="Texture2D" path="res://assets/environments/real_bg_mid.png" id="8_rm"]
+[ext_resource type="Texture2D" path="res://assets/environments/veil_bg_far.png" id="9_vf"]
+[ext_resource type="Texture2D" path="res://assets/environments/veil_bg_mid.png" id="10_vm"]
+[ext_resource type="Script" path="res://scripts/objects/dimension_object.gd" id="11_do"]
+[ext_resource type="Texture2D" path="res://assets/environments/real_tiles.png" id="12_rt"]
+[ext_resource type="Texture2D" path="res://assets/environments/veil_tiles.png" id="13_vt"]
+[ext_resource type="PackedScene" path="res://scenes/objects/checkpoint.tscn" id="14_cp"]
+[ext_resource type="PackedScene" path="res://scenes/objects/hazard_spikes.tscn" id="15_hz"]
+[ext_resource type="PackedScene" path="res://scenes/objects/portal_goal.tscn" id="16_pt"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/stalker.tscn" id="17_st"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/wisp.tscn" id="18_ws"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/guardian.tscn" id="19_gd"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/warden.tscn" id="20_wb"]
+
+[sub_resource type="RectangleShape2D" id="Rect_plat_lg"]
+size = Vector2(240, 24)
+
+[sub_resource type="RectangleShape2D" id="Rect_plat_md"]
+size = Vector2(120, 24)
+
+[sub_resource type="RectangleShape2D" id="Rect_plat_sm"]
+size = Vector2(64, 20)
+
+[node name="Level03" type="Node2D"]
+script = ExtResource("1_base")
+level_number = 3
+is_boss_level = false
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="RealLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.2, 0.2)
+motion_mirroring = Vector2(640, 0)
+
+[node name="BGFar" type="Sprite2D" parent="ParallaxBackground/RealLayer"]
+position = Vector2(320, 180)
+texture = ExtResource("7_rf")
+
+[node name="BGMid" type="Sprite2D" parent="ParallaxBackground/RealLayer"]
+position = Vector2(320, 180)
+texture = ExtResource("8_rm")
+
+[node name="VeilLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+modulate = Color(1, 1, 1, 0)
+motion_scale = Vector2(0.2, 0.2)
+motion_mirroring = Vector2(640, 0)
+
+[node name="BGFar" type="Sprite2D" parent="ParallaxBackground/VeilLayer"]
+position = Vector2(320, 180)
+texture = ExtResource("9_vf")
+
+[node name="BGMid" type="Sprite2D" parent="ParallaxBackground/VeilLayer"]
+position = Vector2(320, 180)
+texture = ExtResource("10_vm")
+
+
+[node name="World" type="Node2D" parent="."]
+
+
+[node name="Plat_Start" type="StaticBody2D" parent="World"]
+position = Vector2(100, 300)
+collision_layer = 1
+collision_mask = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Plat_Start"]
+texture = ExtResource("12_rt")
+region_enabled = true
+region_rect = Rect2(0, 0, 240, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Plat_Start"]
+shape = SubResource("Rect_plat_lg")
+
+[node name="Veil_Plat_1" type="StaticBody2D" parent="World"]
+position = Vector2(270, 260)
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("11_do")
+bound_dimension = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Veil_Plat_1"]
+texture = ExtResource("13_vt")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Veil_Plat_1"]
+shape = SubResource("Rect_plat_sm")
+
+[node name="Real_Plat_1" type="StaticBody2D" parent="World"]
+position = Vector2(380, 230)
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("11_do")
+bound_dimension = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Real_Plat_1"]
+texture = ExtResource("12_rt")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Real_Plat_1"]
+shape = SubResource("Rect_plat_sm")
+
+[node name="Veil_Plat_2" type="StaticBody2D" parent="World"]
+position = Vector2(490, 200)
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("11_do")
+bound_dimension = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Veil_Plat_2"]
+texture = ExtResource("13_vt")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Veil_Plat_2"]
+shape = SubResource("Rect_plat_sm")
+
+[node name="Real_Plat_2" type="StaticBody2D" parent="World"]
+position = Vector2(600, 240)
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("11_do")
+bound_dimension = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Real_Plat_2"]
+texture = ExtResource("12_rt")
+region_enabled = true
+region_rect = Rect2(0, 0, 120, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Real_Plat_2"]
+shape = SubResource("Rect_plat_md")
+
+[node name="Plat_Mid" type="StaticBody2D" parent="World"]
+position = Vector2(800, 270)
+collision_layer = 1
+collision_mask = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Plat_Mid"]
+texture = ExtResource("12_rt")
+region_enabled = true
+region_rect = Rect2(0, 0, 240, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Plat_Mid"]
+shape = SubResource("Rect_plat_lg")
+
+[node name="Real_Plat_3" type="StaticBody2D" parent="World"]
+position = Vector2(1020, 240)
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("11_do")
+bound_dimension = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Real_Plat_3"]
+texture = ExtResource("12_rt")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Real_Plat_3"]
+shape = SubResource("Rect_plat_sm")
+
+[node name="Veil_Plat_3" type="StaticBody2D" parent="World"]
+position = Vector2(1140, 200)
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("11_do")
+bound_dimension = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Veil_Plat_3"]
+texture = ExtResource("13_vt")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Veil_Plat_3"]
+shape = SubResource("Rect_plat_sm")
+
+[node name="Real_Plat_4" type="StaticBody2D" parent="World"]
+position = Vector2(1260, 170)
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("11_do")
+bound_dimension = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Real_Plat_4"]
+texture = ExtResource("12_rt")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Real_Plat_4"]
+shape = SubResource("Rect_plat_sm")
+
+[node name="Plat_End" type="StaticBody2D" parent="World"]
+position = Vector2(1460, 230)
+collision_layer = 1
+collision_mask = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Plat_End"]
+texture = ExtResource("12_rt")
+region_enabled = true
+region_rect = Rect2(0, 0, 240, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Plat_End"]
+shape = SubResource("Rect_plat_lg")
+
+
+[node name="Spikes_1" parent="." instance=ExtResource("15_hz")]
+position = Vector2(600, 228)
+
+[node name="Checkpoint" parent="." instance=ExtResource("14_cp")]
+position = Vector2(800, 258)
+
+[node name="PortalGoal" parent="." instance=ExtResource("16_pt")]
+position = Vector2(1500, 218)
+
+[node name="Guardian" parent="." instance=ExtResource("19_gd")]
+position = Vector2(800, 258)
+
+[node name="Wisp" parent="." instance=ExtResource("18_ws")]
+position = Vector2(1140, 150)
+
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(60, 260)
+
+[node name="CameraController" type="Camera2D" parent="."]
+position = Vector2(60, 260)
+limit_left = 0
+limit_top = 0
+limit_right = 1600
+limit_bottom = 400
+script = ExtResource("3_cam")
+
+[node name="TouchControls" parent="." instance=ExtResource("4_tc")]
+
+[node name="HUD" parent="." instance=ExtResource("5_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("6_pm")]

@@ -1,0 +1,42 @@
+[gd_scene load_steps=5 format=3 uid="uid://c6checkpoint001"]
+
+[ext_resource type="Script" path="res://scripts/objects/checkpoint.gd" id="1_cp"]
+[ext_resource type="Texture2D" path="res://assets/environments/props.png" id="2_pr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cp"]
+size = Vector2(28, 32)
+
+[sub_resource type="Curve" id="Curve_p"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Checkpoint" type="Area2D"]
+collision_layer = 32
+collision_mask = 1
+script = ExtResource("1_cp")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -16)
+texture = ExtResource("2_pr")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_cp")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+position = Vector2(0, -16)
+emitting = false
+amount = 12
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.8
+spread = 180.0
+gravity = Vector2(0, -30)
+initial_velocity_min = 30.0
+initial_velocity_max = 60.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+scale_amount_curve = SubResource("Curve_p")
+color = Color(0.3, 1, 0.8, 0.9)

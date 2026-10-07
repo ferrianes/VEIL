@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://c6hazard001"]
+
+[ext_resource type="Script" path="res://scripts/objects/hazard.gd" id="1_hz"]
+[ext_resource type="Texture2D" path="res://assets/environments/props.png" id="2_pr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hz"]
+size = Vector2(30, 12)
+
+[node name="HazardSpikes" type="Area2D"]
+collision_layer = 16
+collision_mask = 1
+script = ExtResource("1_hz")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+texture = ExtResource("2_pr")
+region_enabled = true
+region_rect = Rect2(0, 32, 32, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_hz")

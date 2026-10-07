@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://c6plat001"]
+
+[ext_resource type="Script" path="res://scripts/objects/moving_platform.gd" id="1_mp"]
+[ext_resource type="Texture2D" path="res://assets/environments/real_tiles.png" id="2_rt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mp"]
+size = Vector2(48, 12)
+
+[node name="MovingPlatform" type="AnimatableBody2D"]
+collision_layer = 2
+collision_mask = 1
+sync_to_physics = true
+script = ExtResource("1_mp")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -6)
+texture = ExtResource("2_rt")
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_mp")

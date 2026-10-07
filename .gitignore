@@ -1,0 +1,14 @@
+# Godot-specific ignores
+.godot/
+*.translation
+
+# Export / Build artifacts
+build/
+*.apk
+*.aab
+*.exe
+*.tpk
+
+# OS generated
+.DS_Store
+Thumbs.db

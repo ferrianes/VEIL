@@ -1,0 +1,144 @@
+[gd_scene load_steps=11 format=3 uid="uid://c6warden001"]
+
+[ext_resource type="Script" path="res://scripts/entities/warden_boss.gd" id="1_wb"]
+[ext_resource type="Texture2D" path="res://assets/bosses/warden_sheet.png" id="2_wb_tex"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wb"]
+radius = 20.0
+height = 54.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_slash"]
+size = Vector2(40, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_beam"]
+size = Vector2(160, 24)
+
+[sub_resource type="Animation" id="Animation_idle"]
+resource_name = "idle"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_slash"]
+resource_name = "slash"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [4, 5, 6, 7]
+}
+
+[sub_resource type="Animation" id="Animation_dual_beam"]
+resource_name = "dual_beam"
+length = 1.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [8, 9, 10, 11]
+}
+
+[sub_resource type="Animation" id="Animation_defeat"]
+resource_name = "defeat"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [12, 13, 14, 15]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wb"]
+_data = {
+"defeat": SubResource("Animation_defeat"),
+"dual_beam": SubResource("Animation_dual_beam"),
+"idle": SubResource("Animation_idle"),
+"slash": SubResource("Animation_slash")
+}
+
+[node name="Warden" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_wb")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -32)
+texture = ExtResource("2_wb_tex")
+hframes = 4
+vframes = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -24)
+shape = SubResource("CapsuleShape2D_wb")
+
+[node name="Hitbox" type="Area2D" parent="."]
+position = Vector2(0, -24)
+collision_layer = 8
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("CapsuleShape2D_wb")
+
+[node name="SlashHitbox" type="Area2D" parent="."]
+position = Vector2(0, -24)
+collision_layer = 8
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SlashHitbox"]
+shape = SubResource("RectangleShape2D_slash")
+
+[node name="BeamLeftHitbox" type="Area2D" parent="."]
+position = Vector2(-80, -24)
+collision_layer = 8
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BeamLeftHitbox"]
+shape = SubResource("RectangleShape2D_beam")
+
+[node name="BeamRightHitbox" type="Area2D" parent="."]
+position = Vector2(80, -24)
+collision_layer = 8
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BeamRightHitbox"]
+shape = SubResource("RectangleShape2D_beam")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_wb")
+}
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
+[connection signal="body_entered" from="SlashHitbox" to="." method="_on_slash_hitbox_body_entered"]
+[connection signal="body_entered" from="BeamLeftHitbox" to="." method="_on_beam_body_entered"]
+[connection signal="body_entered" from="BeamRightHitbox" to="." method="_on_beam_body_entered"]
