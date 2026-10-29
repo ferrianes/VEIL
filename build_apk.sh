@@ -3,7 +3,7 @@ set -e
 
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BUILD_DIR="$PROJECT_DIR/build"
-OUTPUT_APK="$BUILD_DIR/VEIL-v1.0.1.apk"
+OUTPUT_APK="$BUILD_DIR/VEIL-v1.0.2.apk"
 
 export ANDROID_HOME="/home/ferrianes/.hermes/tools/android-sdk"
 export ANDROID_SDK_ROOT="/home/ferrianes/.hermes/tools/android-sdk"
